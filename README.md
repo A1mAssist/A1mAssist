@@ -14,3 +14,11 @@
     <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=A1mAssist&amp;layout=compact&amp;hide_border=true&amp;langs_count=6&amp;theme=default" alt="Top languages" />
   </picture>
 </div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/A1mAssist/A1mAssist/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/A1mAssist/A1mAssist/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub contribution snake animation" src="https://raw.githubusercontent.com/A1mAssist/A1mAssist/output/github-contribution-grid-snake.svg" />
+  </picture>
+</div>

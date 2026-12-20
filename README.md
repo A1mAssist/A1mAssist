@@ -3,8 +3,14 @@
 - **[AskKey](https://github.com/A1mAssist/AskKey)** — Windows credential manager for AI agents: encrypted local vault, approval broker, and MCP helper.
 
 <div align="center">
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=A1mAssist&show_icons=true&hide_border=true&rank_icon=github&include_all_commits=false&theme=dark#gh-dark-mode-only" alt="A1mAssist GitHub stats (dark)" />
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=A1mAssist&show_icons=true&hide_border=true&rank_icon=github&include_all_commits=false&theme=default#gh-light-mode-only" alt="A1mAssist GitHub stats (light)" />
-  <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=A1mAssist&layout=compact&hide_border=true&langs_count=6&theme=dark#gh-dark-mode-only" alt="Top languages (dark)" />
-  <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=A1mAssist&layout=compact&hide_border=true&langs_count=6&theme=default#gh-light-mode-only" alt="Top languages (light)" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=A1mAssist&amp;show_icons=true&amp;hide_border=true&amp;rank_icon=github&amp;include_all_commits=false&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=A1mAssist&amp;show_icons=true&amp;hide_border=true&amp;rank_icon=github&amp;include_all_commits=false&amp;theme=default" />
+    <img height="160" src="https://github-readme-stats.vercel.app/api?username=A1mAssist&amp;show_icons=true&amp;hide_border=true&amp;rank_icon=github&amp;include_all_commits=false&amp;theme=default" alt="A1mAssist GitHub stats" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=A1mAssist&amp;layout=compact&amp;hide_border=true&amp;langs_count=6&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=A1mAssist&amp;layout=compact&amp;hide_border=true&amp;langs_count=6&amp;theme=default" />
+    <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=A1mAssist&amp;layout=compact&amp;hide_border=true&amp;langs_count=6&amp;theme=default" alt="Top languages" />
+  </picture>
 </div>

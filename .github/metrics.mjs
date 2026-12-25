@@ -14,6 +14,13 @@ const engine = await setup({ log: false });
 const { conf } = engine;
 conf.settings.optimize = ['css', 'xml'];
 conf.settings.padding = '0, 8 + 11%';
+conf.templates.classic.style += `
+  g[transform] path:first-child { stroke: #1f2328; stroke-width: .12; stroke-opacity: .28; }
+  @media (prefers-color-scheme: dark) {
+    svg { color: #a1aab5; }
+    h1, h2, h3 { color: #4493f8; }
+    footer, .field.language.details small { color: #9198a1; }
+  }`;
 
 // GITHUB_TOKEN can read public star counts, not the list of stargazers.
 conf.queries.base._repositories = `

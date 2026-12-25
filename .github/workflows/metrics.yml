@@ -5,10 +5,10 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - ".github/workflows/metrics.yml"
+      - ".github/metrics.mjs"
 
 permissions:
   contents: write
@@ -17,41 +17,21 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Profile overview
-        uses: lowlighter/metrics@v3.34
-        with:
-          token: ${{ github.token }}
-          user: ${{ github.repository_owner }}
-          committer_branch: output
-          filename: overview.svg
-          config_timezone: Asia/Shanghai
-          plugins_errors_fatal: yes
-          plugin_gists: yes
+      - uses: actions/checkout@v7
+      - name: Render public profile metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          docker run --rm -i -e GH_TOKEN -e GITHUB_REPOSITORY_OWNER -e TZ=Asia/Shanghai \
+            -v "$PWD/renders:/renders" --entrypoint node ghcr.io/lowlighter/metrics:v3.34-beta \
+            --input-type=module < .github/metrics.mjs
 
-      - name: Full-year contribution calendar
-        uses: lowlighter/metrics@v3.34
-        with:
-          token: ${{ github.token }}
-          user: ${{ github.repository_owner }}
-          committer_branch: output
-          filename: calendar.svg
-          config_timezone: Asia/Shanghai
-          plugins_errors_fatal: yes
-          base: ""
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-
-      - name: Most used languages
-        uses: lowlighter/metrics@v3.34
-        with:
-          token: ${{ github.token }}
-          user: ${{ github.repository_owner }}
-          committer_branch: output
-          filename: languages.svg
-          plugins_errors_fatal: yes
-          base: ""
-          plugin_languages: yes
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_limit: 0
-          plugin_languages_threshold: 1%
-          plugin_languages_skipped: ${{ github.repository_owner }}
+      - name: Publish all three cards together
+        run: |
+          git fetch --depth=1 origin output
+          git switch --detach FETCH_HEAD
+          cp renders/*.svg .
+          git add overview.svg calendar.svg languages.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update profile metrics'
+          git push origin HEAD:output
